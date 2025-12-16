@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battle of the Great Minds – Educational Card Game</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+    :root {
+      --primary: #a8d8ff;
+      --secondary: #eaf6ff;
+      --accent: #3a7bd5;
+      --text: #1f2d3d;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    body {
+      background-color: var(--secondary);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+header {
+  background: radial-gradient(circle at top, #bfe6ff, #3a7bd5);
+  color: white;
+  padding: 4rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header h1 {
+  font-size: 3.2rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+header p {
+  max-width: 720px;
+  margin: auto;
+  font-size: 1.15rem;
+  opacity: 0.95;
+}
+
+    nav {
+      background-color: white;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.25rem;
+  color: var(--accent);
+  position: relative;
+}
+
+section h2::after {
+  content: "🎴";
+  margin-left: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.card {
+  background-color: var(--card);
+  border-radius: 18px;
+  padding: 1.6rem;
+  box-shadow: 0 10px 0 rgba(58,123,213,0.15);
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    .mockup {
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .mockup.theory { background: linear-gradient(135deg, #cfe9ff, #9fd0ff); }
+    .mockup.theorist { background: linear-gradient(135deg, #d8f3ff, #a6e3ff); }
+    .mockup.action { background: linear-gradient(135deg, #b8dbff, #6fb6ff); }
+    .mockup.wild { background: linear-gradient(135deg, #e3f4ff, #8fc9ff); }
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 0 rgba(58,123,213,0.25);
+}
+
+    .accordion-content {
+      display: none;
+      margin-top: 0.75rem;
+      font-weight: normal;
+    }
+
+    footer {
+      background-color: var(--primary);
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 4rem;
+      color: #0f2a44;
+      font-size: 0.95rem;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Battle of the Great Minds</h1>
+    <p>LINK THE BRAIN, WIN THE GAME!</p>
+  </header>
+
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#components">Game Components</a>
+    <a href="#cards">Card Types</a>
+    <a href="#mechanics">Game Mechanics</a>
+    <a href="#pairing">Card Pairing</a>
+    <a href="#learning">Learning Objectives</a>
+  </nav>
+
+ <section id="overview">
+    <h2>Game Overview</h2>
+    <div class="card">
+      <p><span class="highlight">Think, Link, Psych!</span> is a fun and interactive card game that turns psychology into an exciting challenge. Players think fast, make clever connections, and link psychological theories to real-life situations as they play. Each card introduces key ideas from famous psychologists, helping players understand human behavior, development, and motivation in an easy and enjoyable way. Perfect for classrooms or game nights, Think, Link, Psych! proves that learning psychology can be both smart and fun.
+</p>
+    </div>
+  </section>
+
+  <section id="components">
+    <h2>Game Components</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Deck of Cards</h3>
+        <ul>
+          <li>Theory Cards</li>
+          <li>Theorist Cards</li>
+          <li>Action Cards</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Players</h3>
+        <p>Designed for <strong>3–5 players</strong>, suitable for classroom or group learning.</p>
+      </div>
+      <div class="card">
+        <h3>Instruction Guide</h3>
+        <p>Contains simplified explanations of theories and gameplay rules.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cards">
+    <h2>Card Types</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Theory Cards</h3>
+        <p>Represents major psychological theories (e.g., Behaviorism, Psychoanalysis, Cognitive Theory).</p>
+      </div>
+      <div class="card">
+        <h3>Theorist Cards</h3>
+        <p>Features psychologists associated with specific theories (e.g., Freud, Skinner, Piaget).</p>
+      </div>
+      <div class="card">
+        <h3>Action Cards</h3>
+        <p>Strategic Gameplay: SKIP turns or force opponents to SWAP cards.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="mechanics">
+    <h2>Game Mechanics</h2>
+
+    <div class="card accordion">
+      <h3>1. Check for Match</h3>
+      <div class="accordion-content">
+        <ul>
+          <li>Look at the two cards in your hand.</li>
+          <li><strong>Correct Match:</strong> Place the set face-up in front of you as your collection.</li>
+          <li><strong>Incorrect Match:</strong> Continue to the next step.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card accordion">
+      <h3>2. Draw a Card</h3>
+      <div class="accordion-content">
+        <ul>
+          <li>Choose one card from any deck in the center.</li>
+          <li><strong>Note:</strong> Some cards may be <em>Consequence Cards</em> that add twists or penalties.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card accordion">
+      <h3>3. When the Center Decks Are Empty</h3>
+      <div class="accordion-content">
+        <ul>
+          <li>Players may draw one card from another player’s hand without looking.</li>
+          <li>The game continues until a player collects <strong>2 complete sets</strong> or the time limit ends.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card accordion">
+      <h3>4. Consequence Cards</h3>
+      <div class="accordion-content">
+        <ul>
+          <li>Skip your turn</li>
+          <li>Swap a card with another player</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+    :root {
+      --primary: #a8d8ff;
+      --secondary: #eaf6ff;
+      --accent: #3a7bd5;
+      --text: #1f2d3d;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    body {
+      background-color: var(--secondary);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.1rem;
+    }
+
+    nav {
+      background-color: white;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    section {
+      scroll-margin-top: 90px;
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .card {
+      background-color: var(--card);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .accordion-content {
+      display: none;
+      margin-top: 0.75rem;
+      font-weight: normal;
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      perspective: 1000px;
+    }
+
+    .flip-card {
+      height: 260px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .flip-front {
+      background: linear-gradient(135deg, #a8d8ff, #6fb6ff);
+      color: #0f2a44;
+      font-size: 1.2rem;
+    }
+
+    .flip-back {
+      background: white;
+      transform: rotateY(180deg);
+      flex-direction: column;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background-color: var(--primary);
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 4rem;
+      color: #0f2a44;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+<section id="pairing">
+  <h2>Card Pairing (Click to Reveal)</h2>
+<div class="flip-grid">
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Sigmund Freud</div>
+    <div class="flip-back">
+      <h4>Psychoanalytic Theory</h4>
+      <a href="https://www.britannica.com/summary/Sigmund-Freud" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">B.F. Skinner</div>
+    <div class="flip-back">
+      <h4>Operant Conditioning</h4>
+      <a href="https://www.britannica.com/science/operant-conditioning" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Jean Piaget</div>
+    <div class="flip-back">
+      <h4>Theory of Cognitive Development</h4>
+      <a href="https://www.simplypsychology.org/piaget.html" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Albert Bandura</div>
+    <div class="flip-back">
+      <h4>Social Cognitive Theory</h4>
+      <a href="https://www.simplypsychology.org/bandura.html" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Ivan Pavlov</div>
+    <div class="flip-back">
+      <h4>Classical Conditioning</h4>
+      <a href="https://opentext.wsu.edu/psych105nusbaum/chapter/classical-conditioning/" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Carl Rogers</div>
+    <div class="flip-back">
+      <h4>Humanistic Theory</h4>
+      <a href="https://www.youtube.com/watch?v=sL44CV2i6NQ" target="_blank">Watch / Read</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Abraham Maslow</div>
+    <div class="flip-back">
+      <h4>Hierarchy of Needs</h4>
+      <a href="https://www.simplypsychology.org/maslow.html" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Erik Erikson</div>
+    <div class="flip-back">
+      <h4>Psychosocial Development</h4>
+      <a href="https://www.simplypsychology.org/Erik-Erikson.html" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">John B. Watson</div>
+    <div class="flip-back">
+      <h4>Behaviorism</h4>
+      <a href="https://www.simplypsychology.org/behaviorism.html" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Lawrence Kohlberg</div>
+    <div class="flip-back">
+      <h4>Theory of Moral Development</h4>
+      <a href="https://www.simplypsychology.org/kohlberg.html" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Charles Sanders Peirce</div>
+    <div class="flip-back">
+      <h4>Pragmatism</h4>
+      <a href="https://en.wikipedia.org/wiki/Charles_Sanders_Peirce" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Karl Jaspers</div>
+    <div class="flip-back">
+      <h4>Existential Philosophy</h4>
+      <a href="https://en.wikipedia.org/wiki/Karl_Jaspers" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">René Descartes</div>
+    <div class="flip-back">
+      <h4>Rationalism</h4>
+      <a href="https://www.britannica.com/biography/Rene-Descartes" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Karl Marx</div>
+    <div class="flip-back">
+      <h4>Marxism</h4>
+      <a href="https://www.ebsco.com/research-starters/religion-and-philosophy/marx-and-historical-materialism" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Immanuel Kant</div>
+    <div class="flip-back">
+      <h4>Transcendental Idealism</h4>
+      <a href="https://iep.utm.edu/kant-transcendental-idealism/" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Wilhelm Wundt</div>
+    <div class="flip-back">
+      <h4>Structuralism</h4>
+      <a href="https://en.wikipedia.org/wiki/Wilhelm_Wundt" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">William James</div>
+    <div class="flip-back">
+      <h4>Functionalism</h4>
+      <a href="https://www.verywellmind.com/functionalism-2795240" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Carl Jung</div>
+    <div class="flip-back">
+      <h4>Analytical Psychology</h4>
+      <a href="https://thesimplepsychologist.com/2022/10/18/the-ultimate-guide-to-the-history-of-psychology/" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Alfred Adler</div>
+    <div class="flip-back">
+      <h4>Individual Psychology</h4>
+      <a href="https://thesimplepsychologist.com/2022/10/18/the-ultimate-guide-to-the-history-of-psychology/" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">Lev Vygotsky</div>
+    <div class="flip-back">
+      <h4>Sociocultural Theory</h4>
+      <a href="https://en.wikipedia.org/wiki/Lev_Vygotsky" target="_blank">Read theory</a>
+    </div>
+  </div>
+</div>
+
+</section>
+
+  <section id="learning">
+    <h2>Learning Objectives</h2>
+    <div class="card">
+      <ul>
+        <li>Improve recall of psychological theories and theorists</li>
+        <li>Encourage active participation and discussion</li>
+        <li>Support collaborative and game-based learning</li>
+        <li>Make theory memorization more engaging</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Battle of the Great Minds | Educational Use Only</p>
+  </footer>
+
+<script>
+  // Accordion toggle
+  document.querySelectorAll('.accordion').forEach(card => {
+    card.addEventListener('click', () => {
+      const content = card.querySelector('.accordion-content');
+      content.style.display =
+        content.style.display === 'block' ? 'none' : 'block';
+    });
+  });
+
+  // Flip cards
+  document.querySelectorAll('.flip-card').forEach(card => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('flipped');
+    });
+  });
+</script>
+</body>
+</html>
